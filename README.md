@@ -1,2 +1,2 @@
-Orbit Facts V4
-Upload all files and the assets folder to the root of a public GitHub repository. Enable Settings > Pages > Deploy from a branch > main > root. No build required. Diagrams are schematic, not live astronomy. The 404 return link targets the domain root; adjust it to your repository path for project sites.
+# Orbit Facts V5
+Upload all extracted files and folders to the root of orbitfacts.github.io. Keep assets/ intact. GitHub Pages: main / root. No build or external libraries required. The canvas uses perspective projection of 3D coordinates with procedural sphere shading; it is not a WebGL renderer. Constellations are schematic, not catalog positions. Orbit uses original pose sprites and CSS motion, not the full skeletal rig. No audio. 
