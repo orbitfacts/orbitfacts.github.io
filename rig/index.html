@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en" data-resolution="portrait"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="assets/rigdata.js"></script>
+<style>*{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:#05070f}
+#root{position:relative;width:1080px;height:1920px;overflow:hidden}#bg{position:absolute;inset:-40px;background:url(assets/studio_whiteboard_earth.jpg) center/cover}
+#rig{position:absolute;left:-812px;top:250px;width:4096px;height:2304px;transform-origin:0 0}
+#shadow{position:absolute;left:250px;top:1745px;width:580px;height:70px;border-radius:50%;background:radial-gradient(rgba(0,0,0,.45),rgba(0,0,0,0) 70%)}
+.g{position:absolute;left:0;top:0;width:4096px;height:2304px} svg{position:absolute;left:0;top:0;overflow:visible}html,body{background:transparent;width:100%;height:100%}#bg,#shadow{display:none}#root{transform-origin:0 0;transform:scale(.22)}</style></head><body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6.3" data-width="1080" data-height="1920">
+<div id="bg"></div><div id="shadow"></div>
+<div id="rig"><div id="rigin" class="g" style="transform-origin:2058px 2280px">
+ <canvas id="cvL" width="780" height="690" style="position:absolute;left:800px;top:0;width:2600px;height:2300px"></canvas><canvas id="cvR" width="780" height="690" style="position:absolute;left:800px;top:0;width:2600px;height:2300px"></canvas>
+ <div class="g" id="body"><img src="assets/body.png" style="position:absolute;left:1676px;top:670px;width:740px;height:1622px"></div>
+ <div class="g" id="head" style="transform-origin:2058px 760px"><img src="assets/head.png" style="position:absolute;left:1614px;top:10px;width:876px;height:767px">
+    <svg width="4096" height="1000" viewBox="0 0 4096 1000"><g transform="translate(2036 460) scale(1.712) translate(-253 -224)">
+   <defs><clipPath id="ceL"><ellipse cx="207" cy="222" rx="31" ry="27"/></clipPath><clipPath id="ceR"><ellipse cx="299" cy="222" rx="31" ry="27"/></clipPath></defs>
+   <g id="eyes">
+    <ellipse cx="207" cy="222" rx="31" ry="27" fill="#f6f5f0"/><circle id="pL" cx="207" cy="228" r="10" fill="#15171c"/>
+    <g clip-path="url(#ceL)"><rect id="lidL" x="170" y="150" width="80" height="70" fill="#a3a8b0"/><line id="llL" x1="170" x2="250" y1="220" y2="220" stroke="#15171c" stroke-width="5"/></g>
+    <ellipse cx="207" cy="222" rx="31" ry="27" fill="none" stroke="#15171c" stroke-width="5"/>
+    <ellipse cx="299" cy="222" rx="31" ry="27" fill="#f6f5f0"/><circle id="pR" cx="299" cy="228" r="10" fill="#15171c"/>
+    <g clip-path="url(#ceR)"><rect id="lidR" x="262" y="150" width="80" height="70" fill="#a3a8b0"/><line id="llR" x1="262" x2="342" y1="220" y2="220" stroke="#15171c" stroke-width="5"/></g>
+    <ellipse cx="299" cy="222" rx="31" ry="27" fill="none" stroke="#15171c" stroke-width="5"/>
+   </g>
+   <path id="bL" d="" fill="none" stroke="#1d2026" stroke-width="9" stroke-linecap="round"/>
+   <path id="bR" d="" fill="none" stroke="#1d2026" stroke-width="9" stroke-linecap="round"/>
+   <g id="mouth" transform="translate(253 290)"><path id="m" d="" stroke="#15171c" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><path id="tg" d="" fill="#d4646f"/></g>
+  </g></svg>
+
+ </div>
+ <canvas id="cvLc" width="780" height="690" style="position:absolute;left:800px;top:0;width:2600px;height:2300px"></canvas><canvas id="cvRc" width="780" height="690" style="position:absolute;left:800px;top:0;width:2600px;height:2300px"></canvas>
+ <img id="hL_down1" src="assets/hand_down1.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hL_open" src="assets/hand_open.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hL_fist" src="assets/hand_fist.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hL_index" src="assets/hand_index.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hL_peace" src="assets/hand_peace.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hL_thumb" src="assets/hand_thumb.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hL_open2" src="assets/hand_open2.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hR_down1" src="assets/hand_down1.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hR_open" src="assets/hand_open.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hR_fist" src="assets/hand_fist.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hR_index" src="assets/hand_index.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hR_peace" src="assets/hand_peace.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hR_thumb" src="assets/hand_thumb.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none"><img id="hR_open2" src="assets/hand_open2.png" style="position:absolute;left:0;top:0;transform-origin:0 0;display:none">
+ <canvas id="cvLf" width="780" height="690" style="position:absolute;left:800px;top:0;width:2600px;height:2300px"></canvas><canvas id="cvRf" width="780" height="690" style="position:absolute;left:800px;top:0;width:2600px;height:2300px"></canvas>
+</div></div>
+</div>
+<img id="texL" src="assets/arm_L.png" style="display:none"><img id="texR" src="assets/arm_R.png" style="display:none"><img id="texLc" src="assets/arm_L_cap.png" style="display:none"><img id="texRc" src="assets/arm_R_cap.png" style="display:none"><img id="texLf" src="assets/arm_L_fore.png" style="display:none"><img id="texRf" src="assets/arm_R_fore.png" style="display:none">
+<script>
+const HJ={"down1": {"w": 303, "h": 580, "ax": 132.5, "ay": 129.0, "nat": -0.0, "sc": 0.58}, "open": {"w": 518, "h": 591, "ax": 279.0, "ay": 473.0, "nat": -180.0, "sc": 0.63}, "fist": {"w": 385, "h": 455, "ax": 214.0, "ay": 327.0, "nat": -180.0, "sc": 0.63}, "index": {"w": 351, "h": 605, "ax": 191.5, "ay": 485.0, "nat": -180.0, "sc": 0.63}, "peace": {"w": 314, "h": 556, "ax": 158.5, "ay": 441.0, "nat": -180.0, "sc": 0.63}, "thumb": {"w": 450, "h": 468, "ax": 137.0, "ay": 325.0, "nat": -90.0, "sc": 0.63}, "open2": {"w": 451, "h": 557, "ax": 176.5, "ay": 437.0, "nat": -180.0, "sc": 0.63}};
+const HN=["down1", "open", "fist", "index", "peace", "thumb", "open2"];
+const DUR=6.3, FPS=30;
+const S={t:0,lu:0,lf:0,lh:0,ru:0,rf:0,rh:0,hr:0,lidL:.42,lidR:.42,bL:0,bR:0,px:0,py:0,smug:0,wink:0,blink:0};
+const HC=[]; let speaking=false, reaction=0; const ENV=Array(190).fill(0); window.addEventListener('message',e=>{if(e.origin!==location.origin)return; if(e.data.type==='orbit'){speaking=e.data.speaking;reaction=performance.now();}});
+const $=id=>document.getElementById(id);
+function brow(x,y,up,flip){const lift=-up*12, tilt=up*6*flip; return `M${x-30} ${y+lift+tilt} Q${x} ${y+lift-10} ${x+30} ${y+lift-tilt}`;}
+const M={closed:['M-30 0 Q0 9 30 -1',''],smirk:['M-26 4 Q6 8 32 -9',''],
+ small:['M-18 -3 Q0 -8 18 -3 Q0 13 -18 -3Z',''],mid:['M-24 -5 Q0 -11 24 -5 Q0 24 -24 -5Z','M-12 12 Q0 4 12 12 Q0 17 -12 12Z'],
+ wide:['M-28 -7 Q0 -14 28 -7 Q0 36 -28 -7Z','M-15 20 Q0 9 15 20 Q0 27 -15 20Z'],o:['M-12 0 Q-12 -15 0 -15 Q12 -15 12 0 Q12 16 0 16 Q-12 16 -12 0Z','']};
+
+const GLS={}, OX=-800, CW=2600, CH=2300;
+function glInit(key){
+  const side=key[0]; const cv=document.getElementById('cv'+key), gl=cv.getContext('webgl',{premultipliedAlpha:true,preserveDrawingBuffer:true,antialias:true});
+  const vs=`attribute vec2 p;attribute vec2 uv;varying vec2 v;void main(){v=uv;gl_Position=vec4((p.x+${OX}.0)/${CW/2}.0-1.0,1.0-p.y/${CH/2}.0,0,1);}`;
+  const fs=`precision mediump float;varying vec2 v;uniform sampler2D t;void main(){gl_FragColor=texture2D(t,v);}`;
+  const sh=(ty,src)=>{const o=gl.createShader(ty);gl.shaderSource(o,src);gl.compileShader(o);return o;};
+  const pr=gl.createProgram();gl.attachShader(pr,sh(gl.VERTEX_SHADER,vs));gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,fs));gl.linkProgram(pr);gl.useProgram(pr);
+  const M=RIG[side], b=M.box, tw=b[2]-b[0], th=b[3]-b[1];
+  const uv=new Float32Array(M.V.flatMap(([x,y])=>[(x-b[0])/tw,(y-b[1])/th]));
+  const ub=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,ub);gl.bufferData(gl.ARRAY_BUFFER,uv,gl.STATIC_DRAW);
+  const lu=gl.getAttribLocation(pr,'uv');gl.enableVertexAttribArray(lu);gl.vertexAttribPointer(lu,2,gl.FLOAT,false,0,0);
+  const pb=gl.createBuffer(), lp=gl.getAttribLocation(pr,'p');
+  const ib=gl.createBuffer();gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,ib);gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint16Array(M.T),gl.STATIC_DRAW);
+  const tx=gl.createTexture();gl.bindTexture(gl.TEXTURE_2D,tx);gl.pixelStorei(gl.UNPACK_PREMULTIPLY_ALPHA_WEBGL,true);
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,gl.RGBA,gl.UNSIGNED_BYTE,document.getElementById('tex'+key));
+  for(const [k,v] of [[gl.TEXTURE_MIN_FILTER,gl.LINEAR],[gl.TEXTURE_MAG_FILTER,gl.LINEAR],[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE]]) gl.texParameteri(gl.TEXTURE_2D,k,v);
+  gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
+  GLS[key]={gl,pb,lp,n:M.T.length,pos:new Float32Array(M.V.length*2)};
+}
+const rot=(a,c,tx=0,ty=0)=>{const r=a*Math.PI/180,co=Math.cos(r),si=Math.sin(r);return [co,-si,si,co,c[0]-co*c[0]+si*c[1]+tx,c[1]-si*c[0]-co*c[1]+ty];};
+const mul=(A,B)=>[A[0]*B[0]+A[1]*B[2],A[0]*B[1]+A[1]*B[3],A[2]*B[0]+A[3]*B[2],A[2]*B[1]+A[3]*B[3],A[0]*B[4]+A[1]*B[5]+A[4],A[2]*B[4]+A[3]*B[5]+A[5]];
+const app=(m,p)=>[m[0]*p[0]+m[1]*p[1]+m[4],m[2]*p[0]+m[3]*p[1]+m[5]];
+function handAt(t,side){let n='down1',f=undefined; for(const [ht,sd,nm,fl] of HC) if(sd==side&&t>=ht){n=nm;f=fl;} return [n,f===undefined?side=='L':f];}
+function drawArm(side,a1,a2,a3,t){
+  for(const key of [side, side+'c', side+'f']){
+  const img=document.getElementById('tex'+key); if(!img.complete||!img.naturalWidth) continue; if(!GLS[key]) glInit(key);
+  const G=GLS[key], gl=G.gl, M=RIG[side];
+  const U=rot(a1,M.Ps,0,0), F=mul(U,rot(a2,M.Pe)), B=[[1,0,0,1,0,0],U,F];
+  for(let i=0;i<M.V.length;i++){const [x,y]=M.V[i], w=M.W[i]; let X=0,Y=0;
+    for(let k=0;k<3;k++){ if(!w[k]) continue; const m=B[k]; X+=w[k]*(m[0]*x+m[1]*y+m[4]); Y+=w[k]*(m[2]*x+m[3]*y+m[5]); }
+    G.pos[2*i]=X; G.pos[2*i+1]=Y;}
+  gl.viewport(0,0,gl.drawingBufferWidth,gl.drawingBufferHeight); gl.clearColor(0,0,0,0); gl.clear(gl.COLOR_BUFFER_BIT);
+  gl.bindBuffer(gl.ARRAY_BUFFER,G.pb); gl.bufferData(gl.ARRAY_BUFFER,G.pos,gl.DYNAMIC_DRAW);
+  gl.enableVertexAttribArray(G.lp); gl.vertexAttribPointer(G.lp,2,gl.FLOAT,false,0,0);
+  gl.drawElements(gl.TRIANGLES,G.n,gl.UNSIGNED_SHORT,0);
+  }
+  const M=RIG[side], sg=side=='L'?1:-1, U=rot(a1,M.Ps,0,0), F=mul(U,rot(a2,M.Pe));
+  // hand sprite at the wrist
+  const [hn,flip]=handAt(t,side), w=app(F,M.Pw), tot=a1+a2+a3;
+  for(const n of HN) document.getElementById('h'+side+'_'+n).style.display = n==hn?'block':'none';
+  const el=document.getElementById('h'+side+'_'+hn);
+  const h=HJ[hn], sc=h.sc, rest=90*sg, nat=flip?-h.nat:h.nat;
+  el.style.transform=`translate(${w[0]}px,${w[1]}px) rotate(${rest+tot-nat}deg) scale(${flip?-sc:sc},${sc}) translate(${-h.ax}px,${-h.ay}px)`;
+}
+function upd(){
+ const t=S.t, f=Math.min(ENV.length-1,Math.round(t*FPS)), lv=speaking?Math.abs(Math.sin(t*23))*.85:0;
+ const lv2=lv;
+ // body float + breathing
+ const fy=Math.sin(t*2*Math.PI/2.6)*5;
+ $('rig').style.transform=`scale(.66) translateY(${fy}px)`; $('rigin').style.transform=`scaleY(${1+Math.sin(t*2*Math.PI/2.6+1)*.005})`;
+ $('shadow').style.transform=`scaleX(${1-fy/160})`;
+ $('head').style.transform=`rotate(${S.hr+Math.sin(t*2.1)*1.2+lv2*2.5}deg) translateY(${-lv2*7}px)`;
+ drawArm('L',-78+S.lu+Math.sin(t*1.9)*1.2,-4+S.lf,S.lh,t); drawArm('R',78+S.ru-Math.sin(t*1.7)*1.2,4+S.rf,S.rh,t);
+ // eyes
+ const lidY=l=>195+Math.min(1,l)*54;
+ const lL=Math.max(S.lidL,S.blink), lR=Math.max(S.lidR,S.blink,S.wink);
+ $('lidL').setAttribute('height',lidY(lL)-150); $('llL').setAttribute('y1',lidY(lL)); $('llL').setAttribute('y2',lidY(lL));
+ $('lidR').setAttribute('height',lidY(lR)-150); $('llR').setAttribute('y1',lidY(lR)); $('llR').setAttribute('y2',lidY(lR));
+ $('pL').setAttribute('cx',207+S.px); $('pR').setAttribute('cx',299+S.px);
+ $('bL').setAttribute('d',brow(207,176-lL*6,S.bL,1)); $('bR').setAttribute('d',brow(299,176-lR*6,S.bR,-1));
+ // mouth: lip sync by voice level
+ let k = lv>.55?'wide': lv>.3?'mid': lv>.1?(f%6<3?'small':'o'):(S.smug>.5?'smirk':'closed');
+ const fill = M[k][0].endsWith('Z')?'#5b1d26':'none';
+ $('m').setAttribute('d',M[k][0]); $('m').setAttribute('fill',fill); $('tg').setAttribute('d',M[k][1]);
+}
+function tick(now){S.t=now/1000%6.3;const age=(now-reaction)/1000;const wave=age<2?Math.sin(Math.min(1,age/2)*Math.PI):0;S.lu=25*wave;S.lf=110*wave;S.lh=12*Math.sin(now/100)*wave;S.blink=now%4300<110?1:0;HC.length=0;if(wave>.3)HC.push([0,'L','open',false]);upd();requestAnimationFrame(tick)}function fit(){document.getElementById("root").style.transform=`scale(${Math.min(innerWidth/1080,innerHeight/1920)})`;};window.addEventListener("resize",fit);fit();window.addEventListener('load',()=>requestAnimationFrame(tick));</script></body></html>
