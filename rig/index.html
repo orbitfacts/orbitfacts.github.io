@@ -39,7 +39,7 @@ const HJ={"down1": {"w": 303, "h": 580, "ax": 132.5, "ay": 129.0, "nat": -0.0, "
 const HN=["down1", "open", "fist", "index", "peace", "thumb", "open2"];
 const DUR=6.3, FPS=30;
 const S={t:0,lu:0,lf:0,lh:0,ru:0,rf:0,rh:0,hr:0,lidL:.42,lidR:.42,bL:0,bR:0,px:0,py:0,smug:0,wink:0,blink:0};
-const HC=[]; let speaking=false, reaction=0; const ENV=Array(190).fill(0); window.addEventListener('message',e=>{if(e.origin!==location.origin)return; if(e.data.type==='orbit'){speaking=e.data.speaking;reaction=performance.now();}});
+const HC=[]; let swim=0; let speaking=false, reaction=0; const ENV=Array(190).fill(0); window.addEventListener('message',e=>{if(e.origin!==location.origin)return; if(e.data.type==='swim'){swim=Number(e.data.direction)||0;} if(e.data.type==='orbit'){speaking=e.data.speaking;reaction=performance.now();}});
 const $=id=>document.getElementById(id);
 function brow(x,y,up,flip){const lift=-up*12, tilt=up*6*flip; return `M${x-30} ${y+lift+tilt} Q${x} ${y+lift-10} ${x+30} ${y+lift-tilt}`;}
 const M={closed:['M-30 0 Q0 9 30 -1',''],smirk:['M-26 4 Q6 8 32 -9',''],
@@ -111,4 +111,4 @@ function upd(){
  const fill = M[k][0].endsWith('Z')?'#5b1d26':'none';
  $('m').setAttribute('d',M[k][0]); $('m').setAttribute('fill',fill); $('tg').setAttribute('d',M[k][1]);
 }
-function tick(now){S.t=now/1000%6.3;const age=(now-reaction)/1000;const wave=age<2?Math.sin(Math.min(1,age/2)*Math.PI):0;S.lu=25*wave;S.lf=110*wave;S.lh=12*Math.sin(now/100)*wave;S.blink=now%4300<110?1:0;HC.length=0;if(wave>.3)HC.push([0,'L','open',false]);upd();requestAnimationFrame(tick)}function fit(){document.getElementById("root").style.transform=`scale(${Math.min(innerWidth/1080,innerHeight/1920)})`;};window.addEventListener("resize",fit);fit();window.addEventListener('load',()=>requestAnimationFrame(tick));</script></body></html>
+function tick(now){S.t=now/1000%6.3;const age=(now-reaction)/1000;const wave=age<2?Math.sin(Math.min(1,age/2)*Math.PI):0;S.lu=25*wave+swim*20*Math.sin(now/180);S.ru=-swim*20*Math.sin(now/180);S.rf=swim*35*Math.cos(now/180);S.lf=110*wave+swim*35*Math.cos(now/180);S.lh=12*Math.sin(now/100)*wave;S.blink=now%4300<110?1:0;HC.length=0;if(wave>.3)HC.push([0,'L','open',false]);upd();requestAnimationFrame(tick)}function fit(){document.getElementById("root").style.transform=`scale(${Math.min(innerWidth/1080,innerHeight/1920)})`;};window.addEventListener("resize",fit);fit();window.addEventListener('load',()=>requestAnimationFrame(tick));</script></body></html>
