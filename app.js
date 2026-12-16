@@ -1,3 +1,4 @@
+import {installDiscovery} from './discovery.js'
 import {atlas} from './atlas.js'
 import * as T from './three.js'
 
@@ -7,6 +8,8 @@ const reduced=matchMedia('(prefers-reduced-motion: reduce)')
 import guide from './audio/guide.js'
 import {chart,facts} from './catalog.js'
 import {track,show,clickSound} from './station.js'
+let extraVoice=null,extraLevels=[]
+installDiscovery(audio,(clip,amps)=>{extraVoice=clip;extraLevels=amps})
 const destinations=Object.keys(guide)
 let index=3,levels=[],updateScene=()=>{}
 function choose(i,user=true){
@@ -117,15 +120,28 @@ let quality=Math.min(small?1.35:1.6,devicePixelRatio),slowFrames=0,lost=false
 canvas.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;audio.pause();caption.textContent='Restoring graphics…'})
 canvas.addEventListener('webglcontextrestored',()=>{lost=false;caption.textContent='';updateScene(index,destinations[index])})
 let skyDirty=true
+let mobileSize=.4
 function resize(){
  skyDirty=true
- camera.aspect=innerWidth/innerHeight
+ const w=canvas.clientWidth,h=canvas.clientHeight
+ if(!w||!h)return
+ camera.aspect=w/h
+ if(w<=h){
+  const top=$('#activities').getBoundingClientRect().bottom+8
+  const space=Math.min(w*.79,h*.69-top)
+  mobileSize=Math.min(.47,Math.max(120,space)/h*.79)
+  const center=top+Math.max(120,space)*.5+Math.max(0,h*.69-top-space)*.28
+  camera.setViewOffset(w,h,0,h/2-center,w,h)
+  document.documentElement.style.setProperty('--sky-center',center+'px')
+ }else camera.clearViewOffset()
  camera.updateProjectionMatrix()
  renderer.setPixelRatio(quality)
- renderer.setSize(innerWidth,innerHeight,false)
+ renderer.setSize(w,h,false)
 }
 resize()
 addEventListener('resize',resize)
+if(window.ResizeObserver)new ResizeObserver(resize).observe(canvas)
+window.visualViewport?.addEventListener('resize',resize)
 function travel(d){
  zoom=T.MathUtils.clamp(zoom*Math.exp(d),.75,1.48)
  swim=Math.sign(d)
@@ -173,18 +189,19 @@ function tick(ms){
  const cloud=earth.getObjectByName("clouds")
  if(cloud&&!still)cloud.rotation.y+=dt*.007
  earth.rotation.set(pitch,angle,index===7?1.435:-.18,'ZXY')
- const size=(portrait?Math.min(.48,camera.aspect*.60):.60)*(index===6?.49:1)
+ const size=(portrait?mobileSize:.60)*(index===6?.49:1)
  if(index>=9)$('#chart').style.transform='translate(-50%,-50%) scale('+zoom+')'
  camera.position.z=1.98/size
  earth.scale.setScalar(T.MathUtils.lerp(earth.scale.x,zoom,still?1:.13))
- earth.position.set((portrait?.045:.065)*camera.aspect*1.6/size,portrait?.105/size:0,0)
+ earth.position.set((portrait?.045:.065)*camera.aspect*1.6/size,0,0)
  if(index<9||skyDirty){renderer.render(scene,camera);skyDirty=false}
  drift=still?0:drift+(swim-drift)*(1-Math.exp(-dt*12))
  swim*=Math.exp(-dt*1.65)
  const s=drift
  orbit.style.transform='translate(-50%,-50%) translateY('+(still?0:Math.sin(t*1.7)*7-s*20)+'px) rotate('+(-8+s*15)+'deg) scale('+(1+s*.09)+')'
- const stamp=audio.paused?-1:audio.currentTime
- orbit.contentWindow?.pose?.(t,levels[Math.floor(stamp*30)]||0,stamp,s,still)
+ const voice=extraVoice||audio,amps=extraVoice?extraLevels:levels
+ const stamp=voice.paused?-1:voice.currentTime
+ orbit.contentWindow?.pose?.(t,amps[Math.floor(stamp*30)]||0,stamp,s,still)
 }
 requestAnimationFrame(tick)
 }

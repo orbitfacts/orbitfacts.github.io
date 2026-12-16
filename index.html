@@ -4,13 +4,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Orbit Facts</title>
 <link rel="icon" href="brand.webp">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="orbit-v8-2.css">
 <canvas tabindex="0" aria-label="Sky view. Use arrow keys to rotate planets, plus or minus to zoom."></canvas>
 <svg id="chart" viewBox="0 0 840 560" aria-label="Select a star for its position"></svg>
 <header><img width="50" src="brand.webp" alt="">Orbit Facts</header>
 <nav><button id="explore">Explore ⌄</button><button id="more" aria-label="Settings and guestbook">•••</button></nav>
 <main><small></small><h1 aria-live="polite"></h1><button id="facts">Field notes ↗</button></main>
-<iframe title="Orbit, your animated guide" src="orbit/" tabindex="-1"></iframe>
+<div id="activities"><button id="quiz">Mission quiz</button><button id="fact">Surprise me</button></div>
+<iframe frameborder="0" title="Orbit, your animated guide" src="orbit/" tabindex="-1"></iframe>
 <output id="star" aria-live="polite"></output>
 <p id="notice" role="status" hidden></p>
 <footer>
@@ -20,6 +21,14 @@
 <div class="arrows"><button id="prev" aria-label="Previous destination">←</button><button id="next" aria-label="Next destination">→</button></div>
 </footer>
 <dialog><form method="dialog"><button aria-label="Close">×</button></form>
+<section id="discovery" hidden>
+<h2 id="activity"></h2>
+<div id="progress"></div>
+<h3 id="prompt" aria-live="polite"></h3>
+<div id="answers"></div>
+<p id="explain" role="status"></p>
+<div class="actions"><button id="listen">Hear Orbit</button><button id="continue"></button></div>
+</section>
 <section id="dest"><h2>Solar system</h2><div></div><h2>Constellations</h2><div></div></section>
 <section id="notes"><h2></h2><p></p><dl></dl>
 <p id="scale"></p><div class="credit"></div></section>
@@ -36,5 +45,5 @@
 <p id="status" role="status"></p><div id="posts"></div></section>
 </dialog>
 <audio preload="metadata"></audio>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=8.2"></script>
 </html>
